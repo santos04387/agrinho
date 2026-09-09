@@ -2,106 +2,1153 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>IA no Diagnóstico de Doenças Folheais</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IA aplicada ao diagnóstico de doenças foliares na agricultura.">
 
-  <link rel="stylesheet" href="style.css">
+  <title>IA no Diagnóstico de Doenças Foliares</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f1f8f4;
+      color: #26352c;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       MENU
+    ========================= */
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 48px;
+      height: 48px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #1f7a4d;
+      color: white;
+
+      border-radius: 12px;
+      font-size: 25px;
+
+      cursor: pointer;
+      z-index: 1001;
+
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+      transition: 0.3s;
+    }
+
+    .menu-btn:hover {
+      background: #155c39;
+      transform: scale(1.05);
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar {
+      position: fixed;
+      left: -280px;
+      top: 0;
+
+      width: 280px;
+      height: 100vh;
+
+      background: linear-gradient(
+        180deg,
+        #164b32,
+        #1f7a4d
+      );
+
+      padding-top: 90px;
+
+      transition: 0.35s ease;
+
+      z-index: 1000;
+
+      box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar h3 {
+      color: white;
+      padding: 0 25px 20px;
+      font-size: 22px;
+    }
+
+    .sidebar a {
+      display: block;
+
+      padding: 16px 25px;
+
+      color: #e9fff1;
+
+      text-decoration: none;
+
+      font-size: 16px;
+
+      border-left: 4px solid transparent;
+
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #7ee2a8;
+      padding-left: 32px;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      padding: 100px 20px 80px;
+
+      background:
+        linear-gradient(
+          rgba(15, 71, 43, 0.85),
+          rgba(23, 105, 65, 0.88)
+        ),
+        radial-gradient(
+          circle at top right,
+          #7ee2a8,
+          transparent 40%
+        );
+
+      color: white;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+
+      width: 400px;
+      height: 400px;
+
+      background: rgba(255, 255, 255, 0.07);
+
+      border-radius: 50%;
+
+      top: -150px;
+      right: -100px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-icon {
+      font-size: 75px;
+      margin-bottom: 15px;
+
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: auto;
+
+      font-size: 19px;
+      color: #e5fff0;
+    }
+
+    .hero-button {
+      display: inline-block;
+
+      margin-top: 35px;
+
+      padding: 14px 28px;
+
+      background: white;
+      color: #176a41;
+
+      border-radius: 30px;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      background: #dfffea;
+    }
+
+    /* =========================
+       CONTEÚDO
+    ========================= */
+
+    .content {
+      width: 90%;
+      max-width: 1100px;
+
+      margin: auto;
+
+      padding: 80px 0;
+    }
+
+    section {
+      margin-bottom: 90px;
+
+      scroll-margin-top: 30px;
+    }
+
+    .section-title {
+      text-align: center;
+
+      margin-bottom: 40px;
+    }
+
+    .section-title span {
+      display: block;
+
+      color: #2c9b61;
+
+      font-size: 15px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 2px;
+
+      font-weight: bold;
+
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #174c32;
+
+      font-size: clamp(28px, 4vw, 40px);
+
+      line-height: 1.2;
+    }
+
+    /* =========================
+       CARDS
+    ========================= */
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+
+      padding: 30px;
+
+      border-radius: 18px;
+
+      box-shadow:
+        0 10px 30px rgba(30, 80, 50, 0.08);
+
+      border: 1px solid #e1eee6;
+
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 15px 35px rgba(30, 80, 50, 0.13);
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      font-size: 17px;
+    }
+
+    /* =========================
+       COMO FUNCIONA
+    ========================= */
+
+    .steps {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+      gap: 20px;
+    }
+
+    .step {
+      background: white;
+
+      padding: 25px;
+
+      border-radius: 16px;
+
+      text-align: center;
+
+      border-bottom: 4px solid #2c9b61;
+
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+      transition: 0.3s;
+    }
+
+    .step:hover {
+      transform: translateY(-7px);
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+
+      margin: 0 auto 15px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: #dff6e8;
+
+      color: #1f7a4d;
+
+      font-size: 22px;
+
+      font-weight: bold;
+    }
+
+    .step h3 {
+      color: #174c32;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       TECNOLOGIAS
+    ========================= */
+
+    .tech-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+      gap: 20px;
+    }
+
+    .tech {
+      padding: 28px 20px;
+
+      background: linear-gradient(
+        145deg,
+        #ffffff,
+        #effaf3
+      );
+
+      border-radius: 16px;
+
+      text-align: center;
+
+      border: 1px solid #d9eee1;
+
+      transition: 0.3s;
+    }
+
+    .tech:hover {
+      transform: scale(1.03);
+
+      border-color: #6bc58e;
+    }
+
+    .tech-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .tech h3 {
+      color: #174c32;
+    }
+
+    /* =========================
+       VANTAGENS E DESAFIOS
+    ========================= */
+
+    .two-columns {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+      gap: 25px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 13px 0;
+
+      border-bottom: 1px solid #e4eee8;
+
+      font-size: 16px;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check {
+      color: #20a35c;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .warning {
+      color: #e99a24;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    /* =========================
+       FUTURO
+    ========================= */
+
+    .future-card {
+      background:
+        linear-gradient(
+          135deg,
+          #164b32,
+          #2b9b61
+        );
+
+      color: white;
+
+      border-radius: 22px;
+
+      padding: 45px;
+
+      text-align: center;
+
+      box-shadow: 0 15px 40px rgba(20, 90, 50, 0.2);
+    }
+
+    .future-card h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .future-card p {
+      color: #e2ffed;
+      max-width: 700px;
+      margin: auto auto 30px;
+    }
+
+    .future-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+      gap: 15px;
+    }
+
+    .future-item {
+      padding: 20px;
+
+      background: rgba(255,255,255,0.1);
+
+      border: 1px solid rgba(255,255,255,0.15);
+
+      border-radius: 14px;
+
+      backdrop-filter: blur(5px);
+
+      transition: 0.3s;
+    }
+
+    .future-item:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-5px);
+    }
+
+    .future-item strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    /* =========================
+       RODAPÉ
+    ========================= */
+
+    footer {
+      background: #102f20;
+
+      color: #bde4cd;
+
+      text-align: center;
+
+      padding: 30px 20px;
+
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      .menu-btn {
+        top: 12px;
+        left: 12px;
+
+        width: 44px;
+        height: 44px;
+      }
+
+      .hero {
+        padding: 90px 20px 60px;
+      }
+
+      .hero-icon {
+        font-size: 60px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .content {
+        width: 92%;
+        padding: 60px 0;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .future-card {
+        padding: 30px 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <!-- =========================
+       BOTÃO DO MENU
+  ========================== -->
 
-  <div class="sidebar" id="sidebar">
-    <a href="#intro">Introdução</a>
-    <a href="#como-funciona">Como Funciona</a>
-    <a href="#tecnologias">Tecnologias</a>
-    <a href="#vantagens">Vantagens</a>
-    <a href="#desafios">Desafios</a>
-    <a href="#futuro">Futuro</a>
+  <div class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">
+    ☰
   </div>
 
-  <div class="content">
 
-    <h1>🌿 IA no Diagnóstico de Doenças Folheais</h1>
+  <!-- =========================
+       MENU LATERAL
+  ========================== -->
+
+  <nav class="sidebar" id="sidebar">
+
+    <h3>🌿 Navegação</h3>
+
+    <a href="#intro" onclick="closeMenu()">📌 Introdução</a>
+
+    <a href="#como-funciona" onclick="closeMenu()">⚙️ Como Funciona</a>
+
+    <a href="#tecnologias" onclick="closeMenu()">🤖 Tecnologias</a>
+
+    <a href="#vantagens" onclick="closeMenu()">✅ Vantagens</a>
+
+    <a href="#desafios" onclick="closeMenu()">⚠️ Desafios</a>
+
+    <a href="#futuro" onclick="closeMenu()">🚀 Futuro</a>
+
+  </nav>
+
+
+  <!-- =========================
+       CAPA
+  ========================== -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-icon">🌿</div>
+
+      <h1>
+        IA no Diagnóstico de
+        Doenças Foliares
+      </h1>
+
+      <p>
+        Como a Inteligência Artificial está transformando
+        a agricultura através da identificação rápida,
+        inteligente e eficiente de doenças nas plantas.
+      </p>
+
+      <a href="#intro" class="hero-button">
+        Conheça a tecnologia ↓
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       CONTEÚDO
+  ========================== -->
+
+  <main class="content">
+
+
+    <!-- INTRODUÇÃO -->
 
     <section id="intro">
-      <h2>📌 Introdução</h2>
+
+      <div class="section-title">
+
+        <span>Conheça o conceito</span>
+
+        <h2>📌 Introdução</h2>
+
+      </div>
+
       <div class="card">
-        <p>A inteligência artificial (IA) no diagnóstico de doenças foliares é uma área da agricultura digital que utiliza algoritmos e modelos computacionais para identificar problemas em folhas de plantas, como manchas, fungos, vírus ou deficiências nutricionais.
-De forma básica, o processo funciona assim: imagens das folhas são capturadas por celulares, drones ou câmeras e depois analisadas por sistemas de IA treinados com milhares de exemplos. Esses sistemas aprendem a reconhecer padrões visuais associados a diferentes doenças, conseguindo fazer previsões rápidas e precisas sobre o estado da planta.
-O principal objetivo dessa tecnologia é ajudar agricultores a detectarem doenças mais cedo, reduzirem perdas na produção e diminuírem o uso excessivo de pesticidas, aplicando tratamentos apenas quando necessário. Além disso, ela torna o monitoramento das lavouras mais eficiente e acessível, especialmente em grandes áreas agrícolas.
-Em resumo, a IA atua como uma “ajuda inteligente” para observar as plantas e apoiar decisões no campo, melhorando a produtividade e a sustentabilidade da agricultura.
+
+        <p>
+          A <strong>Inteligência Artificial (IA)</strong> aplicada
+          ao diagnóstico de doenças foliares é uma área da
+          agricultura digital que utiliza algoritmos e modelos
+          computacionais para identificar problemas nas folhas
+          das plantas.
+        </p>
+
+        <p>
+          Esses problemas podem incluir manchas, fungos,
+          vírus, pragas e deficiências nutricionais. Para isso,
+          imagens das folhas podem ser capturadas por
+          celulares, drones ou câmeras e analisadas por
+          sistemas de IA.
+        </p>
+
+        <p>
+          Os sistemas são treinados com milhares de imagens
+          de plantas saudáveis e doentes. Dessa forma,
+          conseguem aprender padrões visuais e auxiliar na
+          identificação de diferentes doenças.
+        </p>
+
+        <p>
+          O principal objetivo é permitir que agricultores
+          detectem problemas mais cedo, reduzam perdas na
+          produção e utilizem defensivos agrícolas de maneira
+          mais eficiente.
+        </p>
+
+        <p>
+          Em resumo, a IA funciona como uma
+          <strong>“ajuda inteligente”</strong> para observar
+          as plantas e apoiar decisões no campo.
+        </p>
+
+      </div>
+
     </section>
+
+
+    <!-- COMO FUNCIONA -->
 
     <section id="como-funciona">
-      <h2>⚙️ Como Funciona</h2>
-      <div class="card">
-        <p>O processo envolve várias etapas:</p>
-        <ul>
-          <li>Captura de imagens das folhas</li>
-          <li>Limpeza e processamento das imagens</li>
-          <li>Treinamento de modelos de IA</li>
-          <li>Classificação da doença</li>
-        </ul>
-        <p>Redes neurais ajudam a reconhecer padrões invisíveis ao olho humano.</p>
+
+      <div class="section-title">
+
+        <span>Etapas do processo</span>
+
+        <h2>⚙️ Como Funciona?</h2>
+
       </div>
+
+      <div class="steps">
+
+        <div class="step">
+
+          <div class="step-number">1</div>
+
+          <h3>📷 Captura</h3>
+
+          <p>
+            Imagens das folhas são capturadas
+            utilizando celulares, câmeras ou drones.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <div class="step-number">2</div>
+
+          <h3>🖼️ Processamento</h3>
+
+          <p>
+            As imagens são preparadas e tratadas
+            para serem analisadas pelo sistema.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <div class="step-number">3</div>
+
+          <h3>🧠 Inteligência Artificial</h3>
+
+          <p>
+            O modelo analisa padrões visuais
+            presentes nas folhas.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <div class="step-number">4</div>
+
+          <h3>🔎 Diagnóstico</h3>
+
+          <p>
+            O sistema classifica possíveis doenças
+            e apresenta uma previsão.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
+
+
+    <!-- TECNOLOGIAS -->
 
     <section id="tecnologias">
-      <h2>🤖 Tecnologias</h2>
-      <div class="card">
-        <ul>
-          <li>Machine Learning</li>
-          <li>Deep Learning</li>
-          <li>Visão Computacional</li>
-          <li>Drones agrícolas</li>
-          <li>IoT (Internet das Coisas)</li>
-        </ul>
+
+      <div class="section-title">
+
+        <span>Ferramentas utilizadas</span>
+
+        <h2>🤖 Tecnologias</h2>
+
       </div>
+
+      <div class="tech-grid">
+
+        <div class="tech">
+
+          <div class="tech-icon">🧠</div>
+
+          <h3>Machine Learning</h3>
+
+          <p>
+            Algoritmos que aprendem a partir
+            de dados e exemplos.
+          </p>
+
+        </div>
+
+
+        <div class="tech">
+
+          <div class="tech-icon">🔬</div>
+
+          <h3>Deep Learning</h3>
+
+          <p>
+            Redes neurais capazes de reconhecer
+            padrões complexos.
+          </p>
+
+        </div>
+
+
+        <div class="tech">
+
+          <div class="tech-icon">👁️</div>
+
+          <h3>Visão Computacional</h3>
+
+          <p>
+            Tecnologia utilizada para interpretar
+            imagens de plantas.
+          </p>
+
+        </div>
+
+
+        <div class="tech">
+
+          <div class="tech-icon">🚁</div>
+
+          <h3>Drones</h3>
+
+          <p>
+            Permitem monitorar grandes áreas
+            agrícolas rapidamente.
+          </p>
+
+        </div>
+
+
+        <div class="tech">
+
+          <div class="tech-icon">📡</div>
+
+          <h3>IoT</h3>
+
+          <p>
+            Sensores conectados ajudam a coletar
+            informações do ambiente.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
+
+
+    <!-- VANTAGENS E DESAFIOS -->
 
     <section id="vantagens">
-      <h2>✅ Vantagens</h2>
-      <div class="card">
-        <ul>
-          <li>Diagnóstico rápido</li>
-          <li>Alta precisão</li>
-          <li>Menos uso de agrotóxicos</li>
-          <li>Redução de custos</li>
-          <li>Maior produtividade</li>
-        </ul>
+
+      <div class="section-title">
+
+        <span>Benefícios</span>
+
+        <h2>✅ Vantagens</h2>
+
       </div>
+
+      <div class="two-columns">
+
+        <div class="card">
+
+          <ul class="feature-list">
+
+            <li>
+              <span class="check">✓</span>
+              Diagnóstico rápido
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              Alta precisão na identificação
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              Menor uso desnecessário de agrotóxicos
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              Redução de custos
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              Maior produtividade
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              Monitoramento de grandes áreas
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="card">
+
+          <p>
+            A utilização da IA pode ajudar o agricultor
+            a identificar problemas antes que eles se
+            espalhem pela plantação.
+          </p>
+
+          <p>
+            Com informações mais rápidas, é possível
+            tomar decisões melhores e utilizar recursos
+            de maneira mais eficiente.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
+
+
+    <!-- DESAFIOS -->
 
     <section id="desafios">
-      <h2>⚠️ Desafios</h2>
-      <div class="card">
-        <ul>
-          <li>Necessidade de muitos dados</li>
-          <li>Custos iniciais altos</li>
-          <li>Iluminação e clima afetam imagens</li>
-          <li>Dependência de tecnologia</li>
-        </ul>
+
+      <div class="section-title">
+
+        <span>Limitações</span>
+
+        <h2>⚠️ Desafios</h2>
+
       </div>
+
+      <div class="two-columns">
+
+        <div class="card">
+
+          <ul class="feature-list">
+
+            <li>
+              <span class="warning">!</span>
+              Necessidade de grandes quantidades de dados
+            </li>
+
+            <li>
+              <span class="warning">!</span>
+              Custos iniciais de implementação
+            </li>
+
+            <li>
+              <span class="warning">!</span>
+              Iluminação pode afetar as imagens
+            </li>
+
+            <li>
+              <span class="warning">!</span>
+              Condições climáticas podem interferir
+            </li>
+
+            <li>
+              <span class="warning">!</span>
+              Necessidade de equipamentos e infraestrutura
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="card">
+
+          <p>
+            Apesar dos benefícios, a tecnologia ainda
+            apresenta desafios. Um modelo de IA precisa
+            de dados de boa qualidade para conseguir
+            realizar diagnósticos confiáveis.
+          </p>
+
+          <p>
+            Além disso, diferentes condições de iluminação,
+            clima, câmera e estágio da doença podem
+            dificultar a identificação correta.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
+
+
+    <!-- FUTURO -->
 
     <section id="futuro">
-      <h2>🚀 Futuro</h2>
-      <div class="card">
-        <p>A IA vai evoluir ainda mais na agricultura.</p>
-        <ul>
-          <li>Diagnóstico em tempo real</li>
-          <li>Previsão de doenças</li>
-          <li>Robôs agrícolas inteligentes</li>
-          <li>Fazendas totalmente automatizadas</li>
-        </ul>
+
+      <div class="future-card">
+
+        <h2>🚀 O Futuro da Agricultura</h2>
+
+        <p>
+          A Inteligência Artificial tende a desempenhar
+          um papel cada vez maior na agricultura,
+          tornando o monitoramento das plantações
+          mais automatizado, rápido e inteligente.
+        </p>
+
+
+        <div class="future-grid">
+
+          <div class="future-item">
+
+            <strong>⚡ Diagnóstico em tempo real</strong>
+
+            <small>
+              Identificação rápida de doenças diretamente
+              no campo.
+            </small>
+
+          </div>
+
+
+          <div class="future-item">
+
+            <strong>🔮 Previsão de doenças</strong>
+
+            <small>
+              Sistemas capazes de antecipar possíveis
+              problemas nas plantações.
+            </small>
+
+          </div>
+
+
+          <div class="future-item">
+
+            <strong>🤖 Robôs agrícolas</strong>
+
+            <small>
+              Máquinas inteligentes capazes de monitorar
+              e cuidar das plantas.
+            </small>
+
+          </div>
+
+
+          <div class="future-item">
+
+            <strong>🌱 Fazendas inteligentes</strong>
+
+            <small>
+              Maior automação e integração de tecnologias
+              na produção agrícola.
+            </small>
+
+          </div>
+
+        </div>
+
       </div>
+
     </section>
 
-  </div>
+  </main>
 
-  <script src="script.js"></script>
+
+  <!-- =========================
+       RODAPÉ
+  ========================== -->
+
+  <footer>
+
+    <p>
+      🌿 <strong>IA no Diagnóstico de Doenças Foliares</strong>
+    </p>
+
+    <p>
+      Tecnologia, inovação e sustentabilidade na agricultura.
+    </p>
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    function toggleMenu() {
+
+      const sidebar = document.getElementById("sidebar");
+
+      sidebar.classList.toggle("active");
+
+    }
+
+
+    function closeMenu() {
+
+      const sidebar = document.getElementById("sidebar");
+
+      sidebar.classList.remove("active");
+
+    }
+
+
+    // Fecha o menu quando clicar fora dele
+
+    document.addEventListener("click", function(event) {
+
+      const sidebar = document.getElementById("sidebar");
+
+      const menuButton = document.querySelector(".menu-btn");
+
+      if (
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+
+        sidebar.classList.remove("active");
+
+      }
+
+    });
+
+  </script>
 
 </body>
 </html>
